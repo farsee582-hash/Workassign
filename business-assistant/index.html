@@ -14,40 +14,39 @@
       <span class="sample-pill">Sample data only</span>
     </div>
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-view="chat" role="tab">Phone chat</button>
-      <button class="tab" data-view="dash" role="tab">Owner dashboard</button>
-      <button class="tab" data-view="admin" role="tab">Admin</button>
+      <button class="tab active" data-view="phone" role="tab">Phone<span class="hide-sm"> · WhatsApp</span></button>
+      <button class="tab" data-view="web" role="tab">Web app</button>
+      <button class="tab" data-view="plan" role="tab">Plan check</button>
     </nav>
   </header>
 
   <main>
-    <!-- ============ 1 & 2. PHONE CHAT ============ -->
-    <section id="view-chat" class="view active">
+    <!-- ================= PHONE ================= -->
+    <section id="view-phone" class="view active">
       <div class="chat-layout">
         <div class="phone">
           <div class="screen">
-            <div class="wa-head">
+            <div class="ph-head">
               <div class="avatar">BA</div>
-              <div class="wa-title">
-                <div class="wa-name">Business Assistant</div>
-                <div class="wa-status" id="waStatus">online</div>
+              <div class="ph-title">
+                <div class="ph-name">Business Assistant</div>
+                <div class="ph-status">online</div>
               </div>
-              <button class="lang-btn" id="langBtn" title="Switch reply language">EN | ع</button>
+              <button class="lang-btn" id="langBtn" title="Reply language">EN | ع</button>
             </div>
-
-            <div class="msgs" id="msgs" aria-live="polite"></div>
-
+            <div class="asking">
+              <label for="asUser">Asking as</label>
+              <select id="asUser"></select>
+              <span class="quota" id="quota"></span>
+            </div>
+            <div class="msgs" id="phoneMsgs" aria-live="polite"></div>
             <div class="voice-sheet hidden" id="voiceSheet">
-              <div class="vs-head">
-                <strong>Send a sample voice note</strong>
-                <button class="vs-close" id="vsClose" aria-label="Close">×</button>
-              </div>
-              <p class="vs-note">No microphone is used. These are pre-recorded samples for the demo.</p>
+              <div class="vs-head"><strong>Send a sample voice note</strong><button class="vs-close" id="vsClose" aria-label="Close">×</button></div>
+              <p class="vs-note">No microphone is used. These are pre-made samples.</p>
               <div id="vsList"></div>
             </div>
-
-            <form class="composer" id="composer" autocomplete="off">
-              <input id="q" type="text" placeholder="Ask about your business…" dir="auto" aria-label="Type a question">
+            <form class="composer" id="phoneForm" autocomplete="off">
+              <input id="phoneQ" type="text" placeholder="Ask a question…" dir="auto" aria-label="Type a question">
               <button type="button" class="icon-btn mic" id="micBtn" aria-label="Voice note">
                 <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
               </button>
@@ -57,37 +56,36 @@
             </form>
           </div>
         </div>
-
-        <aside class="guide">
-          <h2>Try a question</h2>
-          <p class="muted">Tap one to send it, or type your own. The assistant only answers from the connected (sample) data — it never makes up a number.</p>
-          <div class="sample-list" id="sampleList"></div>
-          <h3>Voice notes</h3>
-          <div class="sample-list" id="voiceList"></div>
-          <div class="hint">
-            <strong>Things to notice</strong>
-            <ul>
-              <li>Every answer shows <em>Data as of</em> and where the data came from.</li>
-              <li>Tap <em>How this was calculated</em> to see the steps.</li>
-              <li>Words like <em>godown</em> or <em>MC</em> are read using the client's dictionary (see Admin).</li>
-              <li>Questions it can't answer get a clear "can't see that" and choices, not a guess.</li>
-              <li>Each person can ask 30 questions a day (fair use).</li>
-            </ul>
-          </div>
-        </aside>
+        <aside class="guide" id="guide"></aside>
       </div>
     </section>
 
-    <!-- ============ 3. OWNER DASHBOARD ============ -->
-    <section id="view-dash" class="view"></section>
+    <!-- ================= WEB APP ================= -->
+    <section id="view-web" class="view">
+      <div class="webapp">
+        <nav class="side" id="side">
+          <div class="side-brand">Business Assistant</div>
+          <button data-page="ask">Ask</button>
+          <button data-page="dashboard" class="active">Dashboard</button>
+          <button data-page="saved">Saved questions</button>
+          <button data-page="reports">Reports</button>
+          <button data-page="dictionary">Dictionary</button>
+          <button data-page="users">Users</button>
+          <button data-page="log">Download log</button>
+          <div class="side-foot">Signed in as<br><b>Mr. Hamdan</b> · Owner</div>
+        </nav>
+        <div class="web-main" id="webMain"></div>
+      </div>
+    </section>
 
-    <!-- ============ 4. ADMIN ============ -->
-    <section id="view-admin" class="view"></section>
+    <!-- ================= PLAN CHECK ================= -->
+    <section id="view-plan" class="view"></section>
   </main>
 
   <div class="toast hidden" id="toast"></div>
 
   <script src="data.js"></script>
+  <script src="engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

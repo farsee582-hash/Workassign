@@ -1,63 +1,88 @@
 # Business Assistant — clickable sample
 
 A clickable sample of a WhatsApp-style AI assistant for small and mid-size UAE
-businesses (jewellery and retail first). Staff ask about their business data by
-text or voice note, in English or Arabic, and get a number, a short
+businesses, starting with jewellery and retail. Staff ask about their business
+data by text or voice note, in English or Arabic. They get back a number, a short
 explanation, a chart and a "Data as of" time.
 
+It follows the build plan (version 2) and fixes the problems found in it. See
+**[PLAN-REVIEW.md](PLAN-REVIEW.md)** for the review.
+
 **Everything here is made up.** Nothing connects to a real ERP, Tally, CRM, HRMS
-or AI service, and the page makes no network calls. The "AI" is a simple matcher
-that maps a question to a fixed answer built from `data.js`. It never makes up a
-number: if a question isn't covered by the data, it says so.
+or AI service, and the page makes no network calls. A simple matcher stands in
+for the AI. It maps each question to an answer built from `data.js`, and the
+sentences are filled in by code, so no number can appear that isn't in the data.
 
 ## Run it
 
-Open `index.html` in any browser (double-click it). No install, no server, no build.
-It works on a computer or a phone browser.
+Open `index.html` in any browser. There is nothing to install and no server.
+It works on a computer or a phone. To share it as a link, turn on GitHub Pages
+for the repository and open `/business-assistant/`.
 
-To share it as a link, turn on GitHub Pages for this repository and open
-`/business-assistant/`.
+## The three tabs
 
-## Screens
+**Phone · WhatsApp**: the staff chat (Figure 1 of the plan).
+- Answers show the number, the change, an explanation and a chart.
+- Each answer also shows "Data as of 6:40 pm" and whether it came from a saved
+  question (no AI call) or an AI query.
+- Below that are follow-up chips, *Play answer*, Download Excel / PDF, and 👍 / 👎.
+- **How this was calculated** shows the steps, then each pipeline stage: who is
+  asking, the words mapped, saved answer or AI, the checks, and the read-only query.
+- **Asking as** switches between the owner, a branch manager (Sharjah), a
+  salesperson (Deira), accounts, and a salesperson already at the 30-a-day limit.
+  Each role sees different data, which the engine enforces.
 
-| Tab | What it shows |
-|---|---|
-| **Phone chat** | WhatsApp-style chat. Type a question, tap a sample, or tap the mic to send a sample voice note. Answers show the number, the change, an explanation, a chart, "Data as of 6:40 pm", a "How this was calculated" link and Download Excel / Download PDF. |
-| **Owner dashboard** | Key numbers, recent questions (live from the chat), questions this week, connected data, and each user's usage against the fair-use limit of 30 questions per user per day. |
-| **Admin** | Each client's word dictionary (e.g. *gross* = gross weight column, *godown* = warehouse) and saved, confirmed questions, with Approve / Reject. |
+**Web app**: the owner's site (Figures 2 and 3).
+- **Dashboard:** an ask bar, key numbers, the 14-day trend, branch sales this month,
+  recent questions, usage against the fair-use limit, AI cost today, and connected data.
+- **Ask:** the same assistant in the browser.
+- **Saved questions:** the questions answered with no AI call, with how often each was used.
+- **Reports:** scheduled reports.
+- **Dictionary:** the client's words, with new words waiting for a yes. You can
+  switch between two sample clients.
+- **Users:** roles, what each person sees, downloads on or off, fair use, and a
+  leaver whose access was removed.
+- **Download log:** every download and every question.
 
-## Things to try
+**Plan check**: a cost and pricing calculator using the plan's assumptions.
+It shows the price cliffs in the current tiers against a banded price, plus the
+review's findings.
 
-1. **"Today's sales by branch?"** → AED 184,300, up 12% on last Tuesday, bar chart by branch.
-2. **Voice note: "What is our profit on gold chains this month?"** → the assistant
-   says it can't see purchase costs, so it can't work out profit, and asks
-   *Is this what you meant?* with three options. Tap one to get that answer.
-3. Go to **Admin** → the tapped meaning is waiting as *Pending review*. Approve it,
-   go back to the chat and send the same voice note again: it's now answered
-   directly ("Answered using a saved, confirmed question").
-4. **"How much 22kt chain stock is in the godown?"** → read using the client's
-   dictionary (godown = warehouse, 22kt = 22K).
-5. Other samples: top salesperson this month with leave days, Instagram leads
-   that became bills, customers owing money for more than 60 days (with a
-   downloadable list), and an Arabic question.
-6. Keep asking until the counter in the chat header reaches 30/30 to see the
-   fair-use message. On the dashboard, **Allow 10 more** lifts it.
+## Things to try (phone)
 
-The **EN | ع** button in the chat header switches reply language: automatic
-(follows the question), English only, or Arabic only.
+1. "What are today's sales by branch?" → AED 184,300, up 12% on last Tuesday. Tap
+   *How this was calculated*, then *Show the query*. Tap *Compare with yesterday*.
+2. 🎤 "What is our profit on gold chains this month?" → it can't see purchase costs,
+   so it offers three options. Tap one: the answer appears, and the meaning is
+   saved for this client, so next time there's no AI call.
+3. 🎤 "Old gold received today" → a new word. Tap *Yes* and it is added to the
+   dictionary and answered. Or confirm it on the web app's Dictionary page.
+4. "What were gold chain sales this month?" → an AI query. Tap 👍 and it becomes a
+   saved question.
+5. "Send me the closing report every night at 9 pm" → scheduled. Preview it, then
+   see it under Web app → Reports.
+6. Switch **Asking as** to *Rashid K. — Salesperson* and ask about customers owing
+   money (blocked), then about today's sales (his own only). Switch to *Omar S.* to
+   see Sharjah only.
+7. Download Excel or PDF, then open Web app → Download log.
 
-## Notes on downloads
+The **EN | ع** button sets the reply language: follows the question, English, or Arabic.
 
-- **Download Excel** saves a `.csv` file, which opens in Excel (Arabic-safe UTF-8).
-- **Download PDF** builds a simple one-page PDF in the browser.
-- The step-by-step "How this was calculated" text and the PDF are in English.
+## Notes
+
+- **Download Excel** saves a `.csv` file, which opens in Excel. **Download PDF** builds
+  a simple one-page PDF in the browser. Both are blocked for roles without download rights.
+- **Play answer** uses a voice already installed on the device, if there is one.
+  Nothing is sent anywhere.
+- **Voice notes** are pre-made samples; no microphone is used.
+- The calculation steps, queries and PDFs are in English. The chat answers support Arabic.
+- Changes (dictionary, saved questions, reports, question counts) last until the page is reloaded.
 
 ## Files
 
 - `index.html` — page layout
-- `styles.css` — styles (phone frame on desktop, full screen on a phone)
-- `data.js` — all sample data, users, dictionary and confirmed questions
-- `app.js` — question matching, answer cards, charts, downloads, dashboard, admin
-
-Changes (new dictionary words, approvals, question counts) last until the page
-is reloaded.
+- `styles.css` — styles
+- `data.js` — all sample data, users, dictionary and saved questions (totals tie up)
+- `engine.js` — the simulated pipeline: roles, dictionary, matching, saved answers, queries
+- `app.js` — chat, charts, downloads, web app pages and the plan check
+- `PLAN-REVIEW.md` — the review of the build plan
