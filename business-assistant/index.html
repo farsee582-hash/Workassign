@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Business Assistant — clickable sample</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">BA</span>
+      <span class="brand-name">Business Assistant</span>
+      <span class="sample-pill">Sample data only</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="chat" role="tab">Phone chat</button>
+      <button class="tab" data-view="dash" role="tab">Owner dashboard</button>
+      <button class="tab" data-view="admin" role="tab">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ 1 & 2. PHONE CHAT ============ -->
+    <section id="view-chat" class="view active">
+      <div class="chat-layout">
+        <div class="phone">
+          <div class="screen">
+            <div class="wa-head">
+              <div class="avatar">BA</div>
+              <div class="wa-title">
+                <div class="wa-name">Business Assistant</div>
+                <div class="wa-status" id="waStatus">online</div>
+              </div>
+              <button class="lang-btn" id="langBtn" title="Switch reply language">EN | ع</button>
+            </div>
+
+            <div class="msgs" id="msgs" aria-live="polite"></div>
+
+            <div class="voice-sheet hidden" id="voiceSheet">
+              <div class="vs-head">
+                <strong>Send a sample voice note</strong>
+                <button class="vs-close" id="vsClose" aria-label="Close">×</button>
+              </div>
+              <p class="vs-note">No microphone is used. These are pre-recorded samples for the demo.</p>
+              <div id="vsList"></div>
+            </div>
+
+            <form class="composer" id="composer" autocomplete="off">
+              <input id="q" type="text" placeholder="Ask about your business…" dir="auto" aria-label="Type a question">
+              <button type="button" class="icon-btn mic" id="micBtn" aria-label="Voice note">
+                <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+              </button>
+              <button type="submit" class="icon-btn send" aria-label="Send">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <aside class="guide">
+          <h2>Try a question</h2>
+          <p class="muted">Tap one to send it, or type your own. The assistant only answers from the connected (sample) data — it never makes up a number.</p>
+          <div class="sample-list" id="sampleList"></div>
+          <h3>Voice notes</h3>
+          <div class="sample-list" id="voiceList"></div>
+          <div class="hint">
+            <strong>Things to notice</strong>
+            <ul>
+              <li>Every answer shows <em>Data as of</em> and where the data came from.</li>
+              <li>Tap <em>How this was calculated</em> to see the steps.</li>
+              <li>Words like <em>godown</em> or <em>MC</em> are read using the client's dictionary (see Admin).</li>
+              <li>Questions it can't answer get a clear "can't see that" and choices, not a guess.</li>
+              <li>Each person can ask 30 questions a day (fair use).</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 3. OWNER DASHBOARD ============ -->
+    <section id="view-dash" class="view"></section>
+
+    <!-- ============ 4. ADMIN ============ -->
+    <section id="view-admin" class="view"></section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
